@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斗地主游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录界面 -->
+        <div id="login-screen" class="screen">
+            <div class="container">
+                <h1>🃏 斗地主游戏</h1>
+                <div class="form-group">
+                    <input type="text" id="player-name" placeholder="输入你的名字" maxlength="10">
+                </div>
+                <div class="button-group">
+                    <button id="create-game-btn" class="btn btn-primary">创建游戏</button>
+                    <button id="join-game-btn" class="btn btn-secondary">加入游戏</button>
+                </div>
+                <div id="join-game-form" style="display: none;">
+                    <div class="form-group">
+                        <input type="text" id="game-id-input" placeholder="输入游戏ID">
+                    </div>
+                    <button id="join-confirm-btn" class="btn btn-primary">确认加入</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 等待界面 -->
+        <div id="waiting-screen" class="screen" style="display: none;">
+            <div class="container">
+                <h2>等待其他玩家...</h2>
+                <p>游戏ID: <span id="current-game-id"></span></p>
+                <div class="share-section">
+                    <p>分享链接给好友：</p>
+                    <div class="share-link-box">
+                        <input type="text" id="share-link" readonly>
+                        <button id="copy-link-btn" class="btn btn-primary">复制链接</button>
+                    </div>
+                </div>
+                <p>当前玩家数: <span id="player-count">0</span>/3</p>
+                <p class="tip">房间满3人后自动开始游戏</p>
+            </div>
+        </div>
+
+        <!-- 游戏界面 -->
+        <div id="game-screen" class="screen" style="display: none;">
+            <div class="game-container">
+                <!-- 顶部玩家 -->
+                <div class="player-area top-player">
+                    <div class="player-info">
+                        <span class="player-name">玩家2</span>
+                        <span class="card-count">17张</span>
+                    </div>
+                    <div class="player-cards">
+                        <div class="card-back"></div>
+                    </div>
+                </div>
+
+                <!-- 中间出牌区域 -->
+                <div class="play-area">
+                    <div class="turn-indicator">
+                        <h2 id="turn-message">等待开始...</h2>
+                    </div>
+                    <div class="landlord-cards">
+                        <h3>地主牌</h3>
+                        <div id="landlord-cards-display"></div>
+                    </div>
+                    <div class="last-play">
+                        <h3>上家出牌</h3>
+                        <div id="last-play-display"></div>
+                    </div>
+                    <div class="game-info">
+                        <p id="game-action-log"></p>
+                    </div>
+                </div>
+
+                <!-- 左侧玩家 -->
+                <div class="player-area left-player">
+                    <div class="player-info">
+                        <span class="player-name">玩家1</span>
+                        <span class="card-count">17张</span>
+                    </div>
+                    <div class="player-cards">
+                        <div class="card-back"></div>
+                    </div>
+                </div>
+
+                <!-- 右侧玩家（自己） -->
+                <div class="player-area right-player">
+                    <div class="player-info">
+                        <span class="player-name">我</span>
+                        <span class="card-count">17张</span>
+                    </div>
+                </div>
+
+                <!-- 底部：自己的手牌 -->
+                <div class="my-cards-area">
+                    <div id="my-cards" class="my-cards"></div>
+                    <div class="action-buttons">
+                        <button id="play-btn" class="btn btn-primary">出牌</button>
+                        <button id="pass-btn" class="btn btn-secondary">不出</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>

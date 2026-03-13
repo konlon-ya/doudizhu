@@ -1,0 +1,376 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 屏幕容器 */
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    min-width: 400px;
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.5em;
+}
+
+h2 {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* 表单组 */
+.form-group {
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* 按钮样式 */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background: #667eea;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5568d3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 游戏界面 */
+.game-container {
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 玩家区域 */
+.player-area {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.top-player {
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+}
+
+.left-player {
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+}
+
+.right-player {
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 200px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-size: 18px;
+}
+
+.card-count {
+    color: #ffd700;
+}
+
+/* 卡牌背面 */
+.card-back {
+    width: 60px;
+    height: 90px;
+    background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+    border: 3px solid white;
+    border-radius: 8px;
+    display: inline-block;
+    margin: 2px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* 中间出牌区域 */
+.play-area {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+}
+
+.landlord-cards, .last-play {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    min-height: 120px;
+}
+
+.turn-indicator {
+    background: rgba(255, 215, 0, 0.2);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 2px solid #ffd700;
+}
+
+.turn-indicator h2 {
+    margin: 0;
+    color: #ffd700;
+    font-size: 24px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.landlord-cards h3, .last-play h3 {
+    margin-bottom: 10px;
+    color: #ffd700;
+}
+
+.game-info {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.game-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #fff;
+}
+
+#last-play-display {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    min-height: 80px;
+}
+
+/* 自己的手牌区域 */
+.my-cards-area {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1200px;
+}
+
+.my-cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 20px;
+    min-height: 120px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* 卡牌样式 */
+.card {
+    width: 70px;
+    height: 100px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    font-size: 18px;
+    position: relative;
+    user-select: none;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.card.selected {
+    transform: translateY(-20px);
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+/* 花色颜色 */
+.card.diamond, .card.heart {
+    color: #e74c3c;
+}
+
+.card.club, .card.spade {
+    color: #2c3e50;
+}
+
+.card.joker {
+    background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%);
+    color: white;
+}
+
+.card-rank {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.card-suit {
+    font-size: 20px;
+}
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.action-buttons .btn {
+    min-width: 120px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        min-width: 90%;
+        padding: 20px;
+    }
+
+    .card {
+        width: 50px;
+        height: 75px;
+        font-size: 14px;
+    }
+
+    .card-rank {
+        font-size: 18px;
+    }
+
+    .card-suit {
+        font-size: 16px;
+    }
+}
+
+/* 分享链接样式 */
+.share-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 10px;
+}
+
+.share-link-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#share-link {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    font-size: 14px;
+    background: white;
+}
+
+#copy-link-btn {
+    min-width: 100px;
+}
+
+.tip {
+    color: #ffd700;
+    font-size: 14px;
+    margin-top: 10px;
+}
